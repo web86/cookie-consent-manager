@@ -103,7 +103,13 @@ async function exercise(bundle, scenario) {
   // Minification changes function names/line numbers, never the warning message.
   page.on('console',m=>{if(m.type()==='warning') warnings.push(m.text().split('\n')[0]);});
   const snapshot=async label=>{
-    if(!scenario.pending) await page.waitForFunction(()=>[...document.querySelectorAll('script[src]')].every(s=>__settledScripts.has(s)));
+    // Only the deliberately held SDK may still be loading at the initial checkpoint.
+    const heldUrl = label === 'initial' && scenario.pending
+      ? (scenario.pending === true ? 'connect.facebook.net' : scenario.pending)
+      : null;
+    await page.waitForFunction(held => [...document.querySelectorAll('script[src]')].every(
+      script => __settledScripts.has(script) || (held && script.src.includes(held))
+    ), heldUrl);
     // save hides the banner after 450 ms. Compare settled focus, not opposite
     // sides of that timer under different minifiers/container load. Keep the
     // complete focus/DOM assertions, including the dialog checkpoints.
