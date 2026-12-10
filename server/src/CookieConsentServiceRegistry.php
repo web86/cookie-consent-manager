@@ -20,7 +20,7 @@ final class CookieConsentServiceRegistry
         'yandex_maps' => ['recommended_category'=>'external_content', 'hosts'=>['yandex.ru','api-maps.yandex.ru','maps.yandex.net']],
     ];
     public const BOOL_OPTIONS = [
-        'yandex'=>['webvisor'=>true,'clickmap'=>true,'trackLinks'=>true,'accurateTrackBounce'=>true],
+        'yandex'=>['webvisor'=>true,'clickmap'=>true,'trackLinks'=>true,'accurateTrackBounce'=>true,'ecommerce'=>false],
         'google_ga4'=>['send_page_view'=>true,'allow_google_signals'=>false,'allow_ad_personalization_signals'=>false],
         'google_ads'=>['allow_ad_personalization_signals'=>true,'restricted_data_processing'=>false],
         'google_maps'=>['show_title'=>true], 'yandex_maps'=>['show_title'=>true],
@@ -36,7 +36,7 @@ final class CookieConsentServiceRegistry
     {
         $services=[];
         foreach ([
-            ['yandex','Яндекс.Метрика','Статистика посещений',false,['id'=>'23643118','webvisor'=>true,'clickmap'=>true,'trackLinks'=>true,'accurateTrackBounce'=>true]],
+            ['yandex','Яндекс.Метрика','Статистика посещений',false,['id'=>'23643118','webvisor'=>true,'clickmap'=>true,'trackLinks'=>true,'accurateTrackBounce'=>true,'ecommerce'=>false]],
             ['mailru','Top.Mail.Ru','Статистика посещений',false,['id'=>'3265404']],
             ['google_ga4','Google Analytics 4','Статистика посещений',false,[]],
             ['google_gtm','Google Tag Manager','Контейнер тегов с отдельными consent checks для тегов',false,[]],

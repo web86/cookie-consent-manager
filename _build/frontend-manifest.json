@@ -1,15 +1,15 @@
 {
   "tool": "esbuild",
   "version": "0.28.2",
-  "package_version": "1.0.9-pl1",
+  "package_version": "1.0.10-pl1",
   "inputs": {
     "assets/components/cookieconsentmanager3/js/cookie-consent/runtime.js": "cb74204b90dd2a0ed66f5127ef2b99b5401bda171663dcdb9f140f4e55eadfa2",
     "assets/components/cookieconsentmanager3/js/cookie-consent/script-url.js": "717188cdfda1ce2dab6bd9a0b3b60ccadca19de53fc2fab39829abedbdfd36eb",
     "assets/components/cookieconsentmanager3/js/cookie-consent/custom-js-config.js": "3ac5a84cb02b0f4b7217aaae7ed7a84b43cd5d97b21642fde440a23d58b3bb50",
-    "assets/components/cookieconsentmanager3/js/cookie-consent/provider-registry.js": "2be5e4b813e2acd9dd2efa216eab5e0ac55a6e89134fccd9770edc6e262068ec",
+    "assets/components/cookieconsentmanager3/js/cookie-consent/provider-registry.js": "0baa28bd9a75bb5246ae031674795d0330efc32c093914c6423f6450c979e695",
     "assets/components/cookieconsentmanager3/js/cookie-consent/service-runtime.js": "3cefba3eb18cdab38ee0f3099efdb48f32e9fb6e1c2b697847f583391780c4a8",
     "assets/components/cookieconsentmanager3/js/cookie-consent/services/google-common.js": "ce1ec31d2a047498b204cbd717538fe7bb6456cb79ff54f2d13d99b44d6f53fb",
-    "assets/components/cookieconsentmanager3/js/cookie-consent/services/yandex.js": "af7f624ae569d5623f2fd1876954b031e215dc2f9bb4b29fe6cc2afa6b93338e",
+    "assets/components/cookieconsentmanager3/js/cookie-consent/services/yandex.js": "d93306ac45cad701d0684b109c5238241ec3220e1fd587b739c1321f5655d44e",
     "assets/components/cookieconsentmanager3/js/cookie-consent/services/mailru-common.js": "0fbe34ac508b3dc1864ae603d935ccf590c246286e7200d2f7f77f1da67c906f",
     "assets/components/cookieconsentmanager3/js/cookie-consent/services/mailru.js": "f6b8ab301c0348dd660057ab097ef8bbd65c674ace8621ea489d658de5a01bd3",
     "assets/components/cookieconsentmanager3/js/cookie-consent/services/vk-ads.js": "016bdc31dbfd00dec52560e36cc70d41c92b5cecd0949891a4c36fa08b733fa2",
@@ -30,8 +30,8 @@
   },
   "outputs": {
     "assets/components/cookieconsentmanager3/js/cookie-consent/cookie-consent.min.js": {
-      "sha256": "6594e9f27f48f1c6306ff78dd6ba94dd4831ab0c6a3be7ee87841f66aab93f6a",
-      "bytes": 31467
+      "sha256": "619eebf80f1a1e7352ad2517e0ef54f85eeee3640215164630140dd727e9ff08",
+      "bytes": 31721
     },
     "assets/components/cookieconsentmanager3/css/cookie-consent.min.css": {
       "sha256": "7dde5c98502d8c8b5bade47c847b8c07dd23fdfd8223a927db2c6d944cce9934",
