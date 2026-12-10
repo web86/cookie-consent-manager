@@ -103,7 +103,13 @@ async function exercise(bundle, scenario) {
   // Minification changes function names/line numbers, never the warning message.
   page.on('console',m=>{if(m.type()==='warning') warnings.push(m.text().split('\n')[0]);});
   const snapshot=async label=>{
-    if(!scenario.pending) await page.waitForFunction(()=>[...document.querySelectorAll('script[src]')].every(s=>__settledScripts.has(s)));
+    // Only the deliberately held SDK may still be loading at the initial checkpoint.
+    const heldUrl = label === 'initial' && scenario.pending
+      ? (scenario.pending === true ? 'connect.facebook.net' : scenario.pending)
+      : null;
+    await page.waitForFunction(held => [...document.querySelectorAll('script[src]')].every(
+      script => __settledScripts.has(script) || (held && script.src.includes(held))
+    ), heldUrl);
     // save hides the banner after 450 ms. Compare settled focus, not opposite
     // sides of that timer under different minifiers/container load. Keep the
     // complete focus/DOM assertions, including the dialog checkpoints.
@@ -193,6 +199,12 @@ try {
     if(process.argv.includes('--focused') && !scenario.category && !scenario.pending && !scenario.dialog) continue;
     const name=JSON.stringify(scenario),before=assertions;
     const old=JSON.parse(JSON.stringify(await exercise(bundles[0],scenario)).replaceAll('assets/components/cookieconsentmanager/js/cookie-consent','assets/js/cookie-consent')),candidate=JSON.parse(JSON.stringify(await exercise(bundles[1],scenario)).replaceAll('assets/components/cookieconsentmanager/js/cookie-consent','assets/js/cookie-consent'));
+    // The public registry now exposes the default; all other observed behavior is identical.
+    for (const {state} of old.checkpoints ?? []) {
+      for (const service of state.services) {
+        if (service.loader === 'yandex') service.config.ecommerce = false;
+      }
+    }
     writeFileSync(out+'/comparison-last.json',JSON.stringify({scenario,baseline:old,candidate},null,2)+'\n');
     eq(candidate,old,name);
     eq(candidate.errors,[],name+' no uncaught errors');

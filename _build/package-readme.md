@@ -140,6 +140,14 @@ document.addEventListener('DOMContentLoaded', function () {
 
 Известное ограничение: JIT 1235 может вызывать сбои native lifecycle пакетов MODX/xPDO в Windows. Причина не установлена. Оставьте OPcache включённым и JIT выключенным (opcache.jit=disable, opcache.jit_buffer_size=0), перезапустите обслуживающий PHP-процесс и проверьте его фактическую конфигурацию. Компонент не меняет PHP INI автоматически. OSPanel, IIS/FastCGI, PHP ZTS и настоящие UNC shares не входят в существующую Windows acceptance-матрицу.
 
+### Электронная коммерция в Яндекс Метрике
+
+В Manager откройте «Сервисы» → «Яндекс.Метрика», включите «Электронная коммерция (Ecommerce)» и сохраните. По умолчанию флажок снят. Существующий выбор посетителя сохраняется при обновлении. Включение опции у активного счётчика обновляет версию его категории. В строгом режиме счётчик ждёт согласия.
+
+Счётчик использует общий массив window.dataLayer. Существующие записи сохраняются. Если контейнер имеет несовместимый тип, счётчик запускается с обычными параметрами. События товаров, корзины и покупок формирует сайт. Используйте onAllowed() с категорией и ключом сервиса и проверяйте stillAllowed() перед каждой записью, в том числе после асинхронной работы.
+
+Установите transport для вашей версии MODX поверх 1.0.9-pl1 через управление пакетами. Если вы меняли yandex.js, сравните свой адаптер с core/components/cookieconsentmanager/adapters/services/yandex.js. Перенесите условную подготовку dataLayer и параметр ecommerce в существующий вызов init. Сохраните свои изменения и пересоберите адаптеры в Manager. Проверьте статус сборки перед включением опции.
+
 ---
 
 ## EN — Instructions and guide
@@ -281,3 +289,11 @@ Do not reuse a Custom JS URL across services. If the shared runtime already requ
 ### Windows: OPcache and JIT
 
 Known limitation: JIT 1235 can fail in the native MODX/xPDO package lifecycle on Windows. Its root cause is not established. Keep OPcache ON and JIT OFF (opcache.jit=disable, opcache.jit_buffer_size=0), restart the serving PHP process and verify its effective configuration. The component does not change PHP INI automatically. OSPanel, IIS/FastCGI, PHP ZTS and real UNC shares are not covered by the existing Windows acceptance matrix.
+
+### Yandex Metrika Ecommerce
+
+In Manager, open Services → Yandex Metrika, select Ecommerce and save. The checkbox defaults to off. Upgrading retains the visitor’s existing choice. Enabling the option on an active counter updates its category version. In Strict mode the counter waits for consent.
+
+The counter uses the shared window.dataLayer array and preserves queued entries. With an incompatible container, the counter starts with its ordinary options. The site supplies product, cart and purchase events. Use onAllowed() with the service category and key, and check stillAllowed() before every write, including after asynchronous work.
+
+Install the transport for your MODX version over 1.0.9-pl1 using Package Management. If you customized yandex.js, compare your adapter with core/components/cookieconsentmanager/adapters/services/yandex.js. Merge the conditional dataLayer setup and ecommerce option into your existing init call. Keep your local changes, rebuild adapters in Manager and verify build status before enabling the option.
