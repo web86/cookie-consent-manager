@@ -11,6 +11,12 @@ Visitors grant permission to **categories**, not individual services. `necessary
 
 Each provider can be assigned to any appropriate visible optional category. The suggested default category is not a fixed restriction.
 
+## Yandex Metrika Ecommerce
+
+In Manager, open Services → Yandex Metrika, select Ecommerce and save. The checkbox defaults to off. Upgrading retains the visitor’s existing choice. Enabling the option on an active counter updates its category version. In Strict mode the counter waits for consent.
+
+The counter uses the shared window.dataLayer array and preserves queued entries. With an incompatible container, the counter starts with its ordinary options. The site supplies product, cart and purchase events. Use onAllowed() with the service category and key, and check stillAllowed() before every write, including after asynchronous work.
+
 ## Built-in providers
 
 | Purpose | Integrations |

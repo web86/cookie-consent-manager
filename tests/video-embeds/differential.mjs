@@ -193,6 +193,12 @@ try {
     if(process.argv.includes('--focused') && !scenario.category && !scenario.pending && !scenario.dialog) continue;
     const name=JSON.stringify(scenario),before=assertions;
     const old=JSON.parse(JSON.stringify(await exercise(bundles[0],scenario)).replaceAll('assets/components/cookieconsentmanager/js/cookie-consent','assets/js/cookie-consent')),candidate=JSON.parse(JSON.stringify(await exercise(bundles[1],scenario)).replaceAll('assets/components/cookieconsentmanager/js/cookie-consent','assets/js/cookie-consent'));
+    // The public registry now exposes the default; all other observed behavior is identical.
+    for (const {state} of old.checkpoints ?? []) {
+      for (const service of state.services) {
+        if (service.loader === 'yandex') service.config.ecommerce = false;
+      }
+    }
     writeFileSync(out+'/comparison-last.json',JSON.stringify({scenario,baseline:old,candidate},null,2)+'\n');
     eq(candidate,old,name);
     eq(candidate.errors,[],name+' no uncaught errors');
