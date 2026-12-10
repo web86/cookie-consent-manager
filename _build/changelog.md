@@ -1,3 +1,9 @@
+# 1.0.10-pl1 — Yandex Metrika Ecommerce
+
+В Manager откройте «Сервисы» → «Яндекс.Метрика», включите «Электронная коммерция (Ecommerce)» и сохраните. По умолчанию флажок снят. Существующий выбор посетителя сохраняется при обновлении. Включение опции у активного счётчика обновляет версию его категории. В строгом режиме счётчик ждёт согласия.
+
+In Manager, open Services → Yandex Metrika, select Ecommerce and save. The checkbox defaults to off. Upgrading retains the visitor’s existing choice. Enabling the option on an active counter updates its category version. In Strict mode the counter waits for consent.
+
 # 1.0.9-pl1 — Windows paths and Custom JS HTML attributes
 
 RU: Custom JS поддерживает необязательные data-* атрибуты, редактор строк и безопасный текстовый предпросмотр. Сервер и публичный runtime проверяют имена, строки UTF-8, лимиты и дубликаты. Непустые атрибуты участвуют в fingerprint и существующей модели повторного согласия; старые конфигурации сохраняют идентичность. Руководство содержит пример Ahrefs и предупреждение о публичности значений.

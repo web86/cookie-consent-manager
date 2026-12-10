@@ -1,7 +1,7 @@
 {
-  "source": "813e33f4709225e7a7f11fbd6aa87dcb9ee51d14d2c26d6a0d30182cdd4d9800",
+  "source": "46c716d6979de9d42609a9fb8f2fbccaa90f5aabfe06e532ab6faad62ffb9e9a",
   "outputs": {
-    "_build/package-readme.md": "e4638e23e506be3eb436fb39a61a1b5d9c84f5b53229c93583c4f58bb7044707",
-    "server/src/CookieConsentGuide.php": "65328cc636de7208118e7c23d29c53fe64813c5e84833a34af0dcdd327086f97"
+    "_build/package-readme.md": "1ceb7bdcac44ad98ab5981247d656c873ddae86b6d8d46923b54650e0e67fe31",
+    "server/src/CookieConsentGuide.php": "9e5a530063c6e670990809f09adcfd28e30061e110ee95bc8ee5d7c598f3ad28"
   }
 }

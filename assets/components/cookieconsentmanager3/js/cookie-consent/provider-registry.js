@@ -3,7 +3,7 @@
   'use strict';
   const t = (...args) => window.web86Runtime?.message(...args) || args[0];
   const categories = { analytics: 'analytics_name', marketing: 'marketing_name', external_content: 'external_content_name' };
-  const booleanOptions = { yandex: { webvisor: true, clickmap: true, trackLinks: true, accurateTrackBounce: true }, google_ga4: { send_page_view: true, allow_google_signals: false, allow_ad_personalization_signals: false }, google_ads: { allow_ad_personalization_signals: true, restricted_data_processing: false }, google_maps: { show_title: true }, yandex_maps: { show_title: true } };
+  const booleanOptions = { yandex: { webvisor: true, clickmap: true, trackLinks: true, accurateTrackBounce: true, ecommerce: false }, google_ga4: { send_page_view: true, allow_google_signals: false, allow_ad_personalization_signals: false }, google_ads: { allow_ad_personalization_signals: true, restricted_data_processing: false }, google_maps: { show_title: true }, yandex_maps: { show_title: true } };
   const catalog = Object.freeze({
     yandex: 'analytics', mailru: 'analytics', google_ga4: 'analytics',
     google_gtm: 'marketing', google_ads: 'marketing', vk_ads: 'marketing', meta_pixel: 'marketing',
@@ -54,6 +54,8 @@
       const config = Object.fromEntries(Object.entries(normalized).sort(([a], [b]) => a < b ? -1 : a > b ? 1 : 0));
       // Legacy v2 identity is used only for one-time storage migration, never to launch a service.
       const privacy = Object.fromEntries(Object.entries(config).filter(([k]) => k !== 'show_title'));
+      // A disabled option must retain the fingerprint stored before Ecommerce support.
+      if (s.loader === 'yandex' && !config.ecommerce) delete privacy.ecommerce;
       if (s.loader === 'custom_js') privacy.purpose = s.purpose;
       const fingerprint = JSON.stringify([2, s.loader, s.category, s.purpose_id || s.key, privacy]);
       return Object.freeze({ key: s.key, category: s.category, enabled: s.enabled, loader: s.loader, ...(Object.hasOwn(s, 'purpose_id') ? { purpose_id: s.purpose_id } : {}), config: Object.freeze(config), hosts: Object.freeze([...hostPatterns[s.loader]]), fingerprint });
