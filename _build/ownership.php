@@ -103,7 +103,7 @@ final class CookieConsentTransportOwnership
             if($category&&empty($r['category_owned'])&&$m->getObject($category['class'],$category['pk']))self::warn($m,'preserved pre-existing category');
             if($namespace){$row=$m->getObject($namespace['class'],$namespace['pk']);if(self::same($row,$namespace)&&!$row->remove())throw new RuntimeException('Cannot remove namespace');}
             $bootstrap=rtrim(CookieConsentPath::spelling($m->getOption('assets_path')),'/').'/components/cookieconsentmanager/bootstrap.php';
-            $expected="<?php\n// CookieConsent generated bootstrap\nrequire_once ".var_export(rtrim(CookieConsentPath::spelling($m->getOption('base_path')),'/').'/config.core.php',true).";\n";
+            $expected=CookieConsentPath::bootstrapSource($m->getOption('base_path'),dirname($bootstrap));
             if(self::regular($bootstrap)&&file_get_contents($bootstrap)===$expected)self::removeFile($bootstrap);
             $lock=$js.'cookie-consent.build.lock';if(self::regular($lock)&&filesize($lock)===0)self::removeFile($lock);
             // Only directories derived from the exact package inventory may be pruned.

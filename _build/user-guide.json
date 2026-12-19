@@ -38,7 +38,7 @@
             },
             {
               "type": "paragraph",
-              "text": "Runtime находится в `assets/components/cookieconsentmanager/`, приватный код — в `core/components/cookieconsentmanager/`. Пути строятся от настроек MODX. Установщик создаёт `bootstrap.php` рядом с `audit.php` по фактическому `config.core.php`; перенесённые assets и core поддерживаются без ручных действий."
+              "text": "Runtime находится в `assets/components/cookieconsentmanager/`, приватный код — в `core/components/cookieconsentmanager/`. Если assets находятся внутри сайта, файл bootstrap.php находит config.core.php относительно своей папки. При переносе сохраните структуру каталогов и обновите пути самого MODX. Если assets вынесены за пределы сайта или изменилась вложенность папок, до открытия сайта посетителям очистите кеш через Manager или откройте CookieConsentManager. Компонент автоматически обновит созданный им файл при наличии прав на запись."
             }
           ]
         },
@@ -237,7 +237,7 @@
             },
             {
               "type": "paragraph",
-              "text": "Runtime lives under `assets/components/cookieconsentmanager/`; private code remains under `core/components/cookieconsentmanager/`. The installer generates `bootstrap.php` beside `audit.php` from the actual `config.core.php`, including relocated assets and core, without extra setup."
+              "text": "Runtime lives under `assets/components/cookieconsentmanager/`; private code remains under `core/components/cookieconsentmanager/`. When assets are inside the site, bootstrap.php locates config.core.php relative to its own directory. Keep the folder layout and update MODX paths when moving the site. For external assets or a change in directory depth, clear the cache in Manager or open CookieConsentManager before serving visitors. The component automatically updates its generated file if writable."
             }
           ]
         },

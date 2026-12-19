@@ -1,3 +1,9 @@
+# 1.0.11-pl1 — Перенос сайта / Site migration
+
+Если assets находятся внутри сайта, файл bootstrap.php находит config.core.php относительно своей папки. При переносе сохраните структуру каталогов и обновите пути самого MODX. Если assets вынесены за пределы сайта или изменилась вложенность папок, до открытия сайта посетителям очистите кеш через Manager или откройте CookieConsentManager. Компонент автоматически обновит созданный им файл при наличии прав на запись.
+
+When assets are inside the site, bootstrap.php locates config.core.php relative to its own directory. Keep the folder layout and update MODX paths when moving the site. For external assets or a change in directory depth, clear the cache in Manager or open CookieConsentManager before serving visitors. The component automatically updates its generated file if writable.
+
 # 1.0.10-pl1 — Yandex Metrika Ecommerce
 
 В Manager откройте «Сервисы» → «Яндекс.Метрика», включите «Электронная коммерция (Ecommerce)» и сохраните. По умолчанию флажок снят. Существующий выбор посетителя сохраняется при обновлении. Включение опции у активного счётчика обновляет версию его категории. В строгом режиме счётчик ждёт согласия.
