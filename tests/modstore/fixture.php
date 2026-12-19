@@ -1,7 +1,7 @@
 <?php
 declare(strict_types=1);
 $case=getenv('CC_MODSTORE_CASE');$task=$argv[1]??'';
-if(PHP_SAPI!=='cli'||!preg_match('/^m(?:284|288|312|324)p8[12]f?$/D',(string)$case)||!is_dir('/opt/cc-case/evidence'))throw new RuntimeException('Disposable fixture required');
+if(PHP_SAPI!=='cli'||!preg_match('/^m(?:284|288|312|323|324)p8[12]f?$/D',(string)$case)||!is_dir('/opt/cc-case/evidence'))throw new RuntimeException('Disposable fixture required');
 $site='/var/www/html/';$database='cc_modstore_'.$case;$major=(int)getenv('CC_MODSTORE_MODX')[0];$product='cookieconsentmanager'.($major===3?'3':'');
 function ccClass(string $class):string{global $major;if($major===2)return $class==='modTransportPackage'?'transport.modTransportPackage':$class;return 'MODX\\Revolution\\'.($class==='modTransportPackage'?'Transport\\':'').$class;}
 function moveFixture(string $from,string $to):void{check(!file_exists($to),'Existing move target');mkdir($to,0755,true);foreach(new RecursiveIteratorIterator(new RecursiveDirectoryIterator($from,FilesystemIterator::SKIP_DOTS),RecursiveIteratorIterator::SELF_FIRST) as $entry){$target=$to.substr($entry->getPathname(),strlen($from));if($entry->isDir())mkdir($target,0755,true);else check(copy($entry->getPathname(),$target),'Fixture copy');}foreach(new RecursiveIteratorIterator(new RecursiveDirectoryIterator($from,FilesystemIterator::SKIP_DOTS),RecursiveIteratorIterator::CHILD_FIRST) as $entry){if($entry->isDir())rmdir($entry->getPathname());else unlink($entry->getPathname());}rmdir($from);}
@@ -32,7 +32,7 @@ check($modx->query('SELECT DATABASE()')->fetchColumn()===$database,'Wrong databa
 $modx->setLogTarget('FILE');$modx->setLogLevel(2);
 $assets=$modx->getOption('assets_path');$component=$core.'components/'.$product.'/';$js=$assets.'components/'.$product.'/js/cookie-consent/';
 if($task==='install'||$task==='uninstall'){
- $archive=$argv[2]??'';check(str_starts_with($archive,'/opt/cc-repo/.local/')||str_starts_with($archive,'/opt/cc-case/')||str_starts_with($archive,'/opt/cc-repo/dist/'),'Local artifact only');$signature=basename($archive,'.transport.zip');check(preg_match('/^'.$product.'-1\.0\.(?:8-pl[0-9]+|9-pl1|10-pl1)$/D',$signature),'Signature');
+ $archive=$argv[2]??'';check(str_starts_with($archive,'/opt/cc-repo/.local/')||str_starts_with($archive,'/opt/cc-case/')||str_starts_with($archive,'/opt/cc-repo/dist/'),'Local artifact only');$signature=basename($archive,'.transport.zip');check(preg_match('/^'.$product.'-1\.0\.(?:8-pl[0-9]+|9-pl1|10-pl1|11-pl1)$/D',$signature),'Signature');
  $target=$core.'packages/'.$signature.'.transport.zip';if(is_file($target))check(hash_file('sha256',$target)===hash_file('sha256',$archive),'Immutable ZIP collision');else check(copy($archive,$target),'Copy archive');
  $package=$modx->getObject(ccClass('modTransportPackage'),['signature'=>$signature]);if(!$package){$package=$modx->newObject(ccClass('modTransportPackage'));$package->fromArray(['package_name'=>$product,'state'=>1,'workspace'=>1],'',true,true);$package->set('signature',$signature);$package->setPackageVersionData();check($package->save(),'Register');}
  $ok=$task==='install'?$package->install():$package->uninstall();check($ok,'Native '.$task.' failed; inspect private CMS log');$modx->cacheManager->refresh();echo json_encode(['result'=>'PASS','action'=>$task,'signature'=>$signature]);exit;
