@@ -5,6 +5,8 @@ class CookieconsentIndexManagerController extends \MODX\Revolution\modExtraManag
     public function getLanguageTopics(){return ['cookie_consent:default'];}
     public function checkPermissions(){return $this->modx->hasPermission('cookie_consent_manage')||$this->modx->hasPermission('cookie_consent_view_logs');}
     public function loadCustomCssJs(){
+        require_once dirname(__DIR__).'/src/CookieConsentBundleInstall.php';
+        CookieConsentBundleInstall::refreshBootstrap($this->modx);
         $assets=$this->modx->getOption('assets_url').'components/cookieconsentmanager3/';
         $url=static function(string $name)use($assets): string {$path=MODX_ASSETS_PATH.'components/cookieconsentmanager3/'.$name;return $assets.$name.(is_file($path)?'?v='.substr(hash_file('sha256',$path),0,20):'');};
         $this->addCss($url('manager.css'));$this->addJavascript($url('audit-viewer.js'));$this->addJavascript($url('script-url.js'));$this->addJavascript($url('custom-js-config.js'));$this->addJavascript($url('manager.js'));

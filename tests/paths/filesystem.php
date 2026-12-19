@@ -63,6 +63,70 @@ try{
     foreach(['public_html','private-core','external-assets','logs','backup'] as $dir)mkdir($root.'/'.$dir);
     mkdir($root.'/public_html/child');
     $web=$root.'/public_html';$core=$root.'/private-core';$assets=$root.'/external-assets';
+    require_once $repo.'/server/src/CookieConsentBundleInstall.php';
+    $component = '/components/'.$product;
+    $oldSite = CookieConsentPath::spelling($root."/old's site");
+    mkdir($oldSite);
+    file_put_contents($oldSite.'/config.core.php', '<?php throw new RuntimeException("Old config loaded");');
+    // Separate destination roots make each require_once load a distinct config.
+    foreach (['assets' => $web, 'custom/nested/files' => $web.'/child'] as $layout => $destination) {
+        $oldAssets = $oldSite.'/'.$layout;
+        $newAssets = $destination.'/'.$layout;
+        foreach ([$oldAssets, $newAssets] as $dir) mkdir($dir.$component, 0755, true);
+        $from = $oldAssets.$component.'/bootstrap.php';
+        $to = $newAssets.$component.'/bootstrap.php';
+        // Old version already installed. The previous site stays accessible after the copy.
+        $legacy = "<?php\n// CookieConsent generated bootstrap\nrequire_once ".var_export($oldSite.'/config.core.php',true).";\n";
+        file_put_contents($from, $legacy);
+        CookieConsentBundleInstall::writeBootstrap(nativeSpelling($oldSite), nativeSpelling($oldAssets));
+        check(!str_contains(file_get_contents($from), 'old'), 'no original site path in generated bootstrap');
+        copy($from, $to);
+        file_put_contents($destination.'/config.core.php', '<?php $loadedSite = __DIR__;');
+        $loadedSite = null;
+        require $to;
+        check(CookieConsentPath::spelling($loadedSite) === CookieConsentPath::spelling($destination), 'copy loads only its own config');
+        touch($to, 1234567890);
+        CookieConsentBundleInstall::writeBootstrap($destination, $newAssets);
+        check(filemtime($to) === 1234567890, 'matching bootstrap is not rewritten');
+        file_put_contents($to, $legacy);
+        CookieConsentBundleInstall::writeBootstrap($destination, $newAssets);
+        check(file_get_contents($to) === file_get_contents($from), 'upgrade after migration ignores old site');
+        $foreign = $legacy."// user edit\n";
+        file_put_contents($to, $foreign);
+        refused(fn()=>CookieConsentBundleInstall::writeBootstrap($destination, $newAssets), 'modified bootstrap');
+        check(file_get_contents($to) === $foreign, 'manual edits preserved');
+        unlink($to);
+    }
+    $external = $root.'/public_html-extra';
+    mkdir($external.$component, 0755, true);
+    CookieConsentBundleInstall::writeBootstrap($oldSite, $external);
+    $externalFile = $external.$component.'/bootstrap.php';
+    check(file_get_contents($externalFile) === $legacy, 'sibling with similar prefix is external');
+    define('MODX_BASE_PATH', nativeSpelling($web));
+    define('MODX_ASSETS_PATH', nativeSpelling($external));
+    $manager = new class {
+        public $context, $user;
+        public string $key = 'web';
+        public bool $authenticated = true;
+        public function __construct() { $this->context = $this->user = $this; }
+        public function get($field) { return $this->key; }
+        public function isAuthenticated($key) { return $this->authenticated; }
+    };
+    CookieConsentBundleInstall::refreshBootstrap($manager);
+    check(file_get_contents($externalFile) === $legacy, 'web context cannot rebind external assets');
+    $manager->key = 'mgr';
+    $manager->authenticated = false;
+    CookieConsentBundleInstall::refreshBootstrap($manager);
+    check(file_get_contents($externalFile) === $legacy, 'anonymous request cannot rebind external assets');
+    $manager->authenticated = true;
+    CookieConsentBundleInstall::refreshBootstrap($manager);
+    $rebound = file_get_contents($externalFile);
+    check(str_contains($rebound, CookieConsentPath::spelling($web).'/config.core.php'), 'external assets rebound');
+    copy($oldSite.'/custom/nested/files'.$component.'/bootstrap.php', $externalFile);
+    CookieConsentBundleInstall::refreshBootstrap($manager);
+    check(file_get_contents($externalFile) === $rebound, 'changed nesting repaired');
+    refused(fn()=>CookieConsentBundleInstall::writeBootstrap($root.'/missing', $external), 'missing config');
+    check(file_get_contents($externalFile) === $rebound, 'invalid target keeps previous file');
     check(CookieConsentPath::canonical($core),'existing canonical directory');
     check(CookieConsentPath::canonical(nativeSpelling($core)),'mixed separators accepted on Windows');
     check(!CookieConsentPath::canonical($core.'/../private-core'),'traversal refused');
@@ -125,6 +189,7 @@ try{
     $runPreflight=function()use($repo,$transport,$spec,&$options){return include $repo.'/_build/preflight.php';};
     $passed=$runPreflight();check($passed===true,'fresh preflight: '.implode(';',$modx->messages));
     foreach($inventory as $target=>$source){[$kind,$relative]=explode('/',$target,2);$to=($kind==='core'?$core:$assets).'/'.$relative;if(!is_dir(dirname($to)))mkdir(dirname($to),0755,true);check(copy($repo.'/'.$source,$to),'native inventory file copy '.$target);}
+    CookieConsentBundleInstall::writeBootstrap($web, $assets);
     // Actual parser, adapter and atomic file publication; cached setting saved via DB double.
     $build=fn()=>CookieConsentBundleManager::install($modx,fn()=>CookieConsentAdapterInstall::synchronize($modx));
     check($build()['state']==='ready','bundle built');
@@ -140,6 +205,7 @@ try{
     check(CookieConsentTransportOwnership::start($transport,$spec),'ownership uninstall start');
     foreach($spec['files'] as $entry){if(CookieConsentTransportOwnership::fileEnabled($modx,$entry['target'])){[$kind,$relative]=explode('/',$entry['target'],2);unlink(($kind==='core'?$core:$assets).'/'.$relative);}}
     check(CookieConsentTransportOwnership::finish($transport,$spec),'ownership uninstall finish: '.implode(';',$modx->messages));
+    check(!file_exists($assets.$component.'/bootstrap.php'), 'generated bootstrap removed');
     check(!file_exists($bundle),'generated bundle removed');check(is_file($service),'modified adapter retained on uninstall');check(is_dir($root.'/logs'),'logs retained');
     check(file_get_contents($root.'/sentinel')==='unchanged','sentinel unchanged');
     echo json_encode(['suite'=>'paths + filesystem lifecycle (MODX DB double)','os'=>PHP_OS_FAMILY,'php'=>PHP_VERSION,'product'=>$product,'assertions'=>$checks,'skips'=>$skips,'result'=>'PASS'],JSON_PRETTY_PRINT|JSON_UNESCAPED_SLASHES)."\n";
