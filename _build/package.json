@@ -1,9 +1,9 @@
 {
   "name": "cookieconsentmanager",
-  "version": "1.0.10",
+  "version": "1.0.11",
   "release": "pl",
   "release_index": 1,
-  "source_epoch": 1796860800,
+  "source_epoch": 1797638400,
   "minimum_php": "8.1.0",
   "minimum_modx": "2.8.4",
   "maximum_modx": "3.0.0"

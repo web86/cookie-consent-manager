@@ -109,6 +109,22 @@ final class CookieConsentPath
         return $path !== $root && !str_starts_with($path, rtrim($root, '/') . '/');
     }
 
+    /** Shared with the embedded uninstall vehicle. Never search for a different site's config. */
+    public static function bootstrapSource(string $base, string $directory): string
+    {
+        $root = rtrim(self::spelling($base), '/') . '/';
+        $directory = self::spelling($directory);
+        if (str_starts_with($directory, $root)) {
+            // Anchor at the installed depth, including renamed or nested assets directories.
+            $levels = 1 + substr_count(substr($directory, strlen($root)), '/');
+            $target = "dirname(__DIR__, $levels) . '/config.core.php'";
+        } else {
+            // External assets can be on a different volume. Manager refreshes this binding.
+            $target = var_export($root . 'config.core.php', true);
+        }
+        return "<?php\n// CookieConsent generated bootstrap\nrequire_once " . $target . ";\n";
+    }
+
     public static function writableTarget(string $file): void
     {
         $parent = self::parentDirectory($file);

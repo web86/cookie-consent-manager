@@ -1,4 +1,4 @@
-# CookieConsentManager — 1.0.10-pl1
+# CookieConsentManager — 1.0.11-pl1
 
 ## Электронная коммерция в Яндекс Метрике
 
@@ -6,7 +6,7 @@
 
 Счётчик использует общий массив window.dataLayer. Существующие записи сохраняются. Если контейнер имеет несовместимый тип, счётчик запускается с обычными параметрами. События товаров, корзины и покупок формирует сайт. Используйте onAllowed() с категорией и ключом сервиса и проверяйте stillAllowed() перед каждой записью, в том числе после асинхронной работы.
 
-Установите transport для вашей версии MODX поверх 1.0.9-pl1 через управление пакетами. Если вы меняли yandex.js, сравните свой адаптер с core/components/cookieconsentmanager/adapters/services/yandex.js. Перенесите условную подготовку dataLayer и параметр ecommerce в существующий вызов init. Сохраните свои изменения и пересоберите адаптеры в Manager. Проверьте статус сборки перед включением опции.
+Установите transport для вашей версии MODX поверх 1.0.10-pl1 через управление пакетами. Если вы меняли yandex.js, сравните свой адаптер с core/components/cookieconsentmanager/adapters/services/yandex.js. Перенесите условную подготовку dataLayer и параметр ecommerce в существующий вызов init. Сохраните свои изменения и пересоберите адаптеры в Manager. Проверьте статус сборки перед включением опции.
 
 ## Yandex Metrika Ecommerce
 
@@ -14,11 +14,11 @@ In Manager, open Services → Yandex Metrika, select Ecommerce and save. The che
 
 The counter uses the shared window.dataLayer array and preserves queued entries. With an incompatible container, the counter starts with its ordinary options. The site supplies product, cart and purchase events. Use onAllowed() with the service category and key, and check stillAllowed() before every write, including after asynchronous work.
 
-Install the transport for your MODX version over 1.0.9-pl1 using Package Management. If you customized yandex.js, compare your adapter with core/components/cookieconsentmanager/adapters/services/yandex.js. Merge the conditional dataLayer setup and ecommerce option into your existing init call. Keep your local changes, rebuild adapters in Manager and verify build status before enabling the option.
+Install the transport for your MODX version over 1.0.10-pl1 using Package Management. If you customized yandex.js, compare your adapter with core/components/cookieconsentmanager/adapters/services/yandex.js. Merge the conditional dataLayer setup and ecommerce option into your existing init call. Keep your local changes, rebuild adapters in Manager and verify build status before enabling the option.
 
-RU: Runtime находится в `assets/components/cookieconsentmanager/`, приватный код — в `core/components/cookieconsentmanager/`. Пути строятся от настроек MODX. Установщик создаёт `bootstrap.php` рядом с `audit.php` по фактическому `config.core.php`; перенесённые assets и core поддерживаются без ручных действий.
+RU: Runtime находится в `assets/components/cookieconsentmanager/`, приватный код — в `core/components/cookieconsentmanager/`. Если assets находятся внутри сайта, файл bootstrap.php находит config.core.php относительно своей папки. При переносе сохраните структуру каталогов и обновите пути самого MODX. Если assets вынесены за пределы сайта или изменилась вложенность папок, до открытия сайта посетителям очистите кеш через Manager или откройте CookieConsentManager. Компонент автоматически обновит созданный им файл при наличии прав на запись.
 
-EN: Runtime lives under `assets/components/cookieconsentmanager/`; private code remains under `core/components/cookieconsentmanager/`. The installer generates `bootstrap.php` beside `audit.php` from the actual `config.core.php`, including relocated assets and core, without extra setup.
+EN: Runtime lives under `assets/components/cookieconsentmanager/`; private code remains under `core/components/cookieconsentmanager/`. When assets are inside the site, bootstrap.php locates config.core.php relative to its own directory. Keep the folder layout and update MODX paths when moving the site. For external assets or a change in directory depth, clear the cache in Manager or open CookieConsentManager before serving visitors. The component automatically updates its generated file if writable.
 
 RU: Обновление переносит JS-файлы из старого services/ без изменения байтов и сохраняет историю SHA-256. Удалённые адаптеры не восстанавливаются. Конфликт разных файлов останавливает перенос без перезаписи. Очистка после успешной сборки удаляет только известные старые файлы с точным совпадением SHA-256; чужие и изменённые файлы сохраняются.
 
@@ -209,9 +209,9 @@ Frontend MODX 2: `runtime.js` → `script-url.js` → `provider-registry.js` →
 
 # 1.0.8-pl7 — исправления modstore / modstore corrections
 
-RU: Runtime находится в `assets/components/cookieconsentmanager/`, приватный код — в `core/components/cookieconsentmanager/`. Пути строятся от настроек MODX. Установщик создаёт `bootstrap.php` рядом с `audit.php` по фактическому `config.core.php`; перенесённые assets и core поддерживаются без ручных действий.
+RU: Runtime находится в `assets/components/cookieconsentmanager/`, приватный код — в `core/components/cookieconsentmanager/`. Если assets находятся внутри сайта, файл bootstrap.php находит config.core.php относительно своей папки. При переносе сохраните структуру каталогов и обновите пути самого MODX. Если assets вынесены за пределы сайта или изменилась вложенность папок, до открытия сайта посетителям очистите кеш через Manager или откройте CookieConsentManager. Компонент автоматически обновит созданный им файл при наличии прав на запись.
 
-EN: Runtime lives under `assets/components/cookieconsentmanager/`; private code remains under `core/components/cookieconsentmanager/`. The installer generates `bootstrap.php` beside `audit.php` from the actual `config.core.php`, including relocated assets and core, without extra setup.
+EN: Runtime lives under `assets/components/cookieconsentmanager/`; private code remains under `core/components/cookieconsentmanager/`. When assets are inside the site, bootstrap.php locates config.core.php relative to its own directory. Keep the folder layout and update MODX paths when moving the site. For external assets or a change in directory depth, clear the cache in Manager or open CookieConsentManager before serving visitors. The component automatically updates its generated file if writable.
 
 RU: Обновление переносит JS-файлы из старого services/ без изменения байтов и сохраняет историю SHA-256. Удалённые адаптеры не восстанавливаются. Конфликт разных файлов останавливает перенос без перезаписи. Очистка после успешной сборки удаляет только известные старые файлы с точным совпадением SHA-256; чужие и изменённые файлы сохраняются.
 
